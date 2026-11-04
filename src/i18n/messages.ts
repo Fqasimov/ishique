@@ -67,6 +67,12 @@ const en = {
       desc: 'A wedge of wax cheese, holes and all. Made for cheese boards, wine evenings and people who love both.',
       details: ['Cast by hand from a detailed mould', 'Burn on a heat-proof plate', 'Cream gift box with gold foil'],
     },
+    rose: {
+      name: 'Rose',
+      type: 'Sculptural · flower',
+      desc: 'A rose in full bloom, every petal cast in deep red wax. A small gift that says a lot.',
+      details: ['Cast by hand from a detailed mould', 'Burn on a heat-proof plate', 'Cream gift box with gold foil'],
+    },
     squirrel: {
       name: 'Fındıq',
       type: 'Sculptural · two shades',
@@ -81,6 +87,13 @@ const en = {
     photo: 'Photo',
     orderGreeting: 'Hello! I would like to order:',
     copied: 'Order copied. Paste it into Instagram Direct.',
+  },
+  unboxing: {
+    eyebrow: 'Limon · gift box',
+    title: 'Open the box.',
+    lead: 'Lemon candles with every pore of the peel, nested in tissue inside our gift box.',
+    hint: 'Scroll to open',
+    cta: 'View Limon',
   },
   personalise: {
     eyebrow: 'Personalised',
@@ -198,6 +211,12 @@ const az: Messages = {
       desc: 'Deşikləri ilə birlikdə mumdan pendir dilimi. Pendir lövhələri, şərab axşamları və hər ikisini sevənlər üçün.',
       details: ['Detallı qəlibdən əl ilə tökülür', 'İstiyədavamlı boşqab üzərində yandırın', 'Qızılı folqalı krem hədiyyə qutusu'],
     },
+    rose: {
+      name: 'Qızılgül',
+      type: 'Heykəlvari · çiçək',
+      desc: 'Tam açmış qızılgül, hər ləçəyi tünd qırmızı mumdan. Kiçik, amma çox şey deyən hədiyyə.',
+      details: ['Detallı qəlibdən əl ilə tökülür', 'İstiyədavamlı boşqab üzərində yandırın', 'Qızılı folqalı krem hədiyyə qutusu'],
+    },
     squirrel: {
       name: 'Fındıq',
       type: 'Heykəlvari · iki çalar',
@@ -212,6 +231,13 @@ const az: Messages = {
     photo: 'Şəkil',
     orderGreeting: 'Salam! Bunu sifariş etmək istəyirəm:',
     copied: 'Sifariş kopyalandı. Onu Instagram Direct-ə yapışdırın.',
+  },
+  unboxing: {
+    eyebrow: 'Limon · hədiyyə qutusu',
+    title: 'Qutunu açın.',
+    lead: 'Qabığının hər məsaməsi görünən limon şamları, hədiyyə qutumuzda kağız arasında.',
+    hint: 'Açmaq üçün sürüşdürün',
+    cta: 'Limona bax',
   },
   personalise: {
     eyebrow: 'Fərdi şam',
@@ -327,6 +353,12 @@ const ru: Messages = {
       desc: 'Кусочек сыра из воска, со всеми дырочками. Для сырных досок, винных вечеров и тех, кто любит и то, и другое.',
       details: ['Отливается вручную по детальной форме', 'Зажигайте на термостойкой тарелке', 'Кремовая коробка с золотым тиснением'],
     },
+    rose: {
+      name: 'Роза',
+      type: 'Скульптурная · цветок',
+      desc: 'Роза в полном цвету, каждый лепесток отлит из глубокого красного воска. Маленький подарок, который говорит о многом.',
+      details: ['Отливается вручную по детальной форме', 'Зажигайте на термостойкой тарелке', 'Кремовая коробка с золотым тиснением'],
+    },
     squirrel: {
       name: 'Фундук',
       type: 'Скульптурная · два оттенка',
@@ -341,6 +373,13 @@ const ru: Messages = {
     photo: 'Фото',
     orderGreeting: 'Здравствуйте! Хочу заказать:',
     copied: 'Заказ скопирован. Вставьте его в Instagram Direct.',
+  },
+  unboxing: {
+    eyebrow: 'Лимон · подарочная коробка',
+    title: 'Откройте коробку.',
+    lead: 'Лимонные свечи, на которых видна каждая пора кожуры, в папиросной бумаге внутри нашей подарочной коробки.',
+    hint: 'Прокрутите, чтобы открыть',
+    cta: 'Смотреть «Лимон»',
   },
   personalise: {
     eyebrow: 'Именная свеча',

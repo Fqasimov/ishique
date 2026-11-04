@@ -1,9 +1,11 @@
-/* Layout concept: candlelit editorial. Ivory wax pages, offset photo pairs,
-   one deep amber-glass band where the flame is allowed to glow. */
+/* Layout concept: candlelit editorial. Cream wax pages, offset photo pairs,
+   one deep amber-glass band where the flame is allowed to glow.
+   Single, deliberately cream look in every system theme. */
 :root {
-  --wax: #fbf7f0;          /* page: ivory wax */
-  --linen: #f4ede2;        /* soft surface */
-  --parchment: #e6dbca;    /* hairlines, borders */
+  color-scheme: light;
+  --wax: #f4ebdd;          /* page: cream wax */
+  --linen: #ece1cf;        /* soft surface */
+  --parchment: #dbcbb3;    /* hairlines, borders */
   --ink: #2a2018;          /* text: warm espresso */
   --ink-soft: #6c5e4f;     /* secondary text */
   --gold: #a8793a;         /* logo gold */
@@ -39,41 +41,4 @@
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
   --maxw: 1240px;
   --radius: 2px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --wax: #15100b;
-    --linen: #1d1610;
-    --parchment: #3a2e22;
-    --ink: #f2e9da;
-    --ink-soft: #b5a690;
-    --gold: #c99a5b;
-    --gold-text: #d9b27a;
-    --amber: #23150b;
-    --amber-2: #2f1d10;
-    --amber-ink: #f6eedf;
-    --amber-soft: #c2ae93;
-    --label: #f7f4ee;
-    --label-ink: #1d1813;
-    --shadow: 0 0 0;
-    color-scheme: dark;
-  }
-}
-:root[data-theme='dark'] {
-  --wax: #15100b;
-  --linen: #1d1610;
-  --parchment: #3a2e22;
-  --ink: #f2e9da;
-  --ink-soft: #b5a690;
-  --gold: #c99a5b;
-  --gold-text: #d9b27a;
-  --amber: #23150b;
-  --amber-2: #2f1d10;
-  --amber-ink: #f6eedf;
-  --amber-soft: #c2ae93;
-  --label: #f7f4ee;
-  --label-ink: #1d1813;
-  --shadow: 0 0 0;
-  color-scheme: dark;
 }

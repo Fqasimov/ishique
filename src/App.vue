@@ -7,6 +7,7 @@ import MarqueeBand from './components/MarqueeBand.vue'
 import CollectionsSection from './components/CollectionsSection.vue'
 import ProductSheet from './components/ProductSheet.vue'
 import PersonaliseSection from './components/PersonaliseSection.vue'
+import UnboxingSection from './components/UnboxingSection.vue'
 import GiftingSection from './components/GiftingSection.vue'
 import AtelierSection from './components/AtelierSection.vue'
 import GallerySection from './components/GallerySection.vue'
@@ -65,6 +66,7 @@ async function closeProduct() {
     <HeroSection :ready="ready" />
     <MarqueeBand />
     <CollectionsSection @open="openProduct" />
+    <UnboxingSection @open="openProduct" />
     <PersonaliseSection />
     <GiftingSection />
     <AtelierSection />

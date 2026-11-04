@@ -40,6 +40,12 @@ export const products: Product[] = [
     ],
   },
   {
+    id: 'rose',
+    category: 'sculptural',
+    ratio: '4 / 5',
+    images: [{ src: img('rose.jpg'), alt: 'A deep red rose-shaped candle with a white cotton wick, on cream' }],
+  },
+  {
     id: 'cheese',
     category: 'sculptural',
     ratio: '4 / 5',

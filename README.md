@@ -9,12 +9,13 @@ It's built with Vue 3, TypeScript and Vite, and uses no UI framework or animatio
 | --- | --- |
 | **Opening sequence** | The ISHIQUE letters rise in, the divider draws out from the star, *A WORLD OF SENSES* fades up, then a spark lights the flame over the **I**. It plays once per browser session. Tap, Esc or Skip ends it early, and "Replay intro" in the footer plays it again. |
 | Hero | Headline, two photos with parallax, and a warm glow that follows the cursor on desktop. |
-| Collections | Product cards that switch to a second photo on hover, plus a detail drawer (a bottom sheet on phones). |
+| Collections | Five product cards (zodiac jar, Limon, Rose, Emmental, Fındıq) that switch to a second photo on hover, plus a detail drawer (a bottom sheet on phones). |
+| **Unboxing** | A scroll-driven 3D gift box. The lid swings open, tissue lifts, and three lemon candles rise out and float. The lemons are cut out of the atelier's own basket photo and relit. |
 | **Personalised candle** | Live builder for the zodiac affirmation jar. You enter a name and pick a sign and a label language. "Order" copies a ready-made message and opens Instagram Direct. |
 | Gifting, Atelier, Instagram, Footer | Packaging, the story of the name (*işıq* = light), how a candle is made, candle care, and a photo grid. |
 
 - **Languages:** Azerbaijani, Russian and English. The site picks one from the browser language and remembers what the visitor chooses.
-- **Themes:** light (ivory wax) and dark (evening) palettes, which follow the system setting.
+- **Palette:** cream in every system theme, with one deep amber band for the personalised-candle builder.
 - **Motion:** custom ease-out curves, interruptible CSS transitions, and hover effects only on devices that can hover. Everything respects `prefers-reduced-motion`.
 
 ## Develop
@@ -40,4 +41,4 @@ Photos live in `public/images/`. All text is in `src/i18n/messages.ts`, and prod
 - The story of the name ("işıq + French chic") is my reading of the brand name and needs the owner's confirmation.
 - The Azerbaijani and Russian copy should be proofread by a native speaker.
 - Prices, delivery terms and a WhatsApp or phone number are not on the site yet.
-- The photo with a "CANDLAB.AZ" card was left out because it shows another brand's name.
+- The rose photo is the original rose candle, cut out of the CANDLAB.AZ card photo and placed on a cream backdrop. The other brand's card is not shown.

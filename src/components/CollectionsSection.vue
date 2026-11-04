@@ -54,8 +54,8 @@ const { m } = useI18n()
 
 .collections__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 48px 28px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 48px 24px;
 }
 
 /* A gentle stagger so the row reads as a shelf, not a spreadsheet */
@@ -64,12 +64,24 @@ const { m } = useI18n()
   margin-top: 56px;
 }
 
-@media (max-width: 1040px) {
+/* Tablet: three across, then two wider cards */
+@media (max-width: 1100px) {
   .collections__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+  .collections__item {
+    grid-column: span 2;
+  }
+  .collections__item--3,
+  .collections__item--4 {
+    grid-column: span 3;
+  }
+  .collections__item--1,
   .collections__item--3 {
-    margin-top: 56px;
+    margin-top: 0;
+  }
+  .collections__item--1 {
+    margin-top: 40px;
   }
 }
 
@@ -79,14 +91,31 @@ const { m } = useI18n()
   }
 }
 
-@media (max-width: 520px) {
+/* Phone: the personalised jar leads full width, then a 2 × 2 shelf */
+@media (max-width: 640px) {
   .collections__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px 14px;
   }
-  .collections__item--1,
-  .collections__item--3 {
+  .collections__item,
+  .collections__item--3,
+  .collections__item--4 {
+    grid-column: span 1;
+    margin-top: 0;
+  }
+  .collections__item--0 {
+    grid-column: span 2;
+  }
+  .collections__item--0 :deep(.card__media) {
+    aspect-ratio: 4 / 3 !important;
+  }
+  .collections__item--2,
+  .collections__item--4 {
     margin-top: 36px;
   }
+}
+
+@media (max-width: 520px) {
   .collections__grid :deep(.card__name) {
     font-size: 1.35rem;
   }
