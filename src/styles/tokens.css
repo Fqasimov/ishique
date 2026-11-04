@@ -1,0 +1,79 @@
+/* Layout concept: candlelit editorial. Ivory wax pages, offset photo pairs,
+   one deep amber-glass band where the flame is allowed to glow. */
+:root {
+  --wax: #fbf7f0;          /* page: ivory wax */
+  --linen: #f4ede2;        /* soft surface */
+  --parchment: #e6dbca;    /* hairlines, borders */
+  --ink: #2a2018;          /* text: warm espresso */
+  --ink-soft: #6c5e4f;     /* secondary text */
+  --gold: #a8793a;         /* logo gold */
+  --gold-text: #87602a;    /* gold that passes contrast on wax */
+  --amber: #2e1b0f;        /* amber-glass band */
+  --amber-2: #3d2515;
+  --amber-ink: #f6eedf;
+  --amber-soft: #c9b79f;
+  --flame: #f3b45c;
+  --flame-core: #fff1c9;
+  --label: #fbfaf7;        /* jar label paper */
+  --label-ink: #1d1813;
+  --shadow: 42 28 16;      /* rgb triplet for shadows */
+
+  --font-display: 'Cormorant Garamond', 'Cormorant', 'Garamond', 'Times New Roman', serif;
+  --font-sans: 'Jost', 'Futura', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-symbol: 'Noto Sans Symbols', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+
+  /* Type scale (1.25, display steps larger) */
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --step-3: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
+  --step-4: clamp(2.9rem, 1.8rem + 5vw, 5.8rem);
+
+  /* Motion: strong ease-out for entrances, ease-in-out for things already on screen */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --maxw: 1240px;
+  --radius: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --wax: #15100b;
+    --linen: #1d1610;
+    --parchment: #3a2e22;
+    --ink: #f2e9da;
+    --ink-soft: #b5a690;
+    --gold: #c99a5b;
+    --gold-text: #d9b27a;
+    --amber: #23150b;
+    --amber-2: #2f1d10;
+    --amber-ink: #f6eedf;
+    --amber-soft: #c2ae93;
+    --label: #f7f4ee;
+    --label-ink: #1d1813;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --wax: #15100b;
+  --linen: #1d1610;
+  --parchment: #3a2e22;
+  --ink: #f2e9da;
+  --ink-soft: #b5a690;
+  --gold: #c99a5b;
+  --gold-text: #d9b27a;
+  --amber: #23150b;
+  --amber-2: #2f1d10;
+  --amber-ink: #f6eedf;
+  --amber-soft: #c2ae93;
+  --label: #f7f4ee;
+  --label-ink: #1d1813;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}

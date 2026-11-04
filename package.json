@@ -1,0 +1,27 @@
+{
+  "name": "ishique-atelier",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Website for Ishique, a handmade candle atelier in Baku.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "build:single": "vue-tsc -b && vite build --mode single",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc -b",
+    "build:artifact": "npm run build:single && node scripts/artifact.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "@vue/tsconfig": "^0.9.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vue-tsc": "^3.3.14"
+  }
+}
