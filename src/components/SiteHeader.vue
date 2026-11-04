@@ -129,7 +129,7 @@ function onKey(e: KeyboardEvent) {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--s-5);
   height: 76px;
 }
 
@@ -163,14 +163,14 @@ function onKey(e: KeyboardEvent) {
 
 .header__nav {
   display: flex;
-  gap: 34px;
+  gap: var(--s-6);
 }
 
 .header__link {
   position: relative;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
@@ -200,14 +200,14 @@ function onKey(e: KeyboardEvent) {
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: var(--s-4);
   margin-left: 12px;
 }
 
 .header__cta {
   min-height: 42px;
   padding: 0 20px;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 }
 
 .header__burger {
@@ -264,7 +264,7 @@ function onKey(e: KeyboardEvent) {
 
 .menu__nav {
   display: grid;
-  gap: 6px;
+  gap: var(--s-2);
 }
 
 .menu__link {
@@ -280,7 +280,7 @@ function onKey(e: KeyboardEvent) {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--s-4);
   padding-top: 32px;
 }
 

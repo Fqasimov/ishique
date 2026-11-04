@@ -22,7 +22,7 @@ const { m } = useI18n()
 .marquee {
   overflow: hidden;
   border-block: 1px solid var(--parchment);
-  padding-block: 22px;
+  padding-block: var(--s-5);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
@@ -42,11 +42,11 @@ const { m } = useI18n()
 .marquee__item {
   display: inline-flex;
   align-items: center;
-  gap: 36px;
-  padding-right: 36px;
+  gap: var(--s-6);
+  padding-right: var(--s-6);
   font-family: var(--font-display);
   font-style: italic;
-  font-size: var(--step-2);
+  font-size: var(--fs-xl);
   line-height: 1;
   color: var(--ink);
   white-space: nowrap;

@@ -142,11 +142,11 @@ onBeforeUnmount(() => {
   <section ref="section" class="ub" :class="{ 'ub--still': still }" aria-labelledby="ub-title">
     <div class="ub__sticky">
       <div class="ub__grid shell">
-        <div class="ub__copy">
+        <div class="ub__copy stack">
           <p class="eyebrow">{{ m.unboxing.eyebrow }}</p>
-          <h2 id="ub-title" class="ub__title">{{ m.unboxing.title }}</h2>
+          <h2 id="ub-title" class="ub__title title-2xl">{{ m.unboxing.title }}</h2>
           <p class="lead">{{ m.unboxing.lead }}</p>
-          <div class="ub__end" :style="{ opacity: still ? 1 : 0.35 + caption * 0.65 }">
+          <div class="ub__end stack__actions" :style="{ opacity: still ? 1 : 0.35 + caption * 0.65 }">
             <button type="button" class="btn" @click="emit('open', 'lemon', $event.currentTarget as HTMLElement)">
               {{ m.unboxing.cta }}
               <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
@@ -261,29 +261,18 @@ onBeforeUnmount(() => {
   gap: clamp(24px, 5vw, 80px);
 }
 
-.ub__copy {
-  display: grid;
-  gap: 22px;
-  justify-items: start;
-  min-width: 0;
-}
-
 .ub__title {
-  font-size: var(--step-4);
-  font-weight: 400;
   font-style: italic;
 }
 
 .ub__end {
-  margin-top: 6px;
   transition: opacity 200ms linear;
 }
 
 .ub__progress {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 18px;
+  gap: var(--s-3);
 }
 
 .ub__bar {
@@ -302,9 +291,9 @@ onBeforeUnmount(() => {
 }
 
 .ub__hint {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -483,16 +472,13 @@ onBeforeUnmount(() => {
   .ub__grid {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    gap: 8px;
+    gap: var(--s-2);
   }
   .ub__copy {
-    gap: 14px;
+    --stack: var(--s-4);
   }
   .ub__title {
-    font-size: var(--step-3);
-  }
-  .ub__copy .lead {
-    font-size: 0.9375rem;
+    font-size: var(--fs-2xl);
   }
   .ub__scene {
     height: 54vh;

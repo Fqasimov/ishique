@@ -44,7 +44,7 @@ const { m } = useI18n()
 
 <style scoped>
 .footer {
-  padding-block: clamp(72px, 10vw, 128px) calc(28px + env(safe-area-inset-bottom, 0px));
+  padding-block: var(--section) calc(28px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--parchment);
 }
 
@@ -52,14 +52,14 @@ const { m } = useI18n()
   display: grid;
   justify-items: center;
   font-size: clamp(64px, 15vw, 200px);
-  padding-bottom: clamp(48px, 7vw, 88px);
+  padding-bottom: var(--block);
 }
 
 .footer__cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  padding-block: 32px;
+  gap: var(--s-6);
+  padding-block: var(--s-6);
   border-block: 1px solid var(--parchment);
 }
 
@@ -67,13 +67,13 @@ const { m } = useI18n()
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: 10px;
+  gap: var(--s-3);
 }
 
 .footer__label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--gold-text);
 }
@@ -85,7 +85,7 @@ const { m } = useI18n()
 
 .footer__link {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 360ms var(--ease-out);
@@ -104,21 +104,21 @@ const { m } = useI18n()
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px 24px;
-  padding-top: 24px;
-  font-size: 0.8125rem;
+  gap: var(--s-3) var(--s-5);
+  padding-top: var(--s-5);
+  font-size: var(--fs-xs);
   color: var(--ink-soft);
 }
 
 .footer__base-actions {
   display: flex;
-  gap: 24px;
+  gap: var(--s-5);
 }
 
 .footer__mini {
   color: var(--ink-soft);
   text-decoration: none;
-  font-size: 0.8125rem;
+  font-size: var(--fs-xs);
   transition: color 200ms ease;
 }
 

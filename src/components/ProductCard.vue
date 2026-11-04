@@ -47,7 +47,7 @@ const badge = computed(() =>
 
 .card__hit {
   display: grid;
-  gap: 18px;
+  gap: var(--s-4);
   width: 100%;
   text-align: left;
 }
@@ -81,44 +81,45 @@ const badge = computed(() =>
 
 .card__badge {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 6px 11px;
+  top: var(--s-3);
+  left: var(--s-3);
+  padding: 6px var(--s-3);
   border-radius: 999px;
   background: color-mix(in srgb, var(--wax) 88%, transparent);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--ink);
 }
 
 .card__meta {
   display: grid;
-  gap: 4px;
+  gap: var(--s-1);
 }
 
 .card__name {
-  font-size: 1.75rem;
-  font-weight: 500;
+  font-size: var(--fs-lg);
+  font-weight: 400;
+  line-height: var(--lh-heading);
 }
 
 .card__type {
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.02em;
   color: var(--ink-soft);
 }
 
 .card__view {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--gold-text);
 }

@@ -1,7 +1,9 @@
 import { computed, ref, watch } from 'vue'
 import { messages, type Locale } from './messages'
 
-const STORAGE_KEY = 'ishique:locale'
+const STORAGE_KEY = 'ishique:locale:v2'
+/** Azerbaijani is the site's default; a visitor's own choice is remembered */
+export const DEFAULT_LOCALE: Locale = 'az'
 const htmlLang: Record<Locale, string> = { az: 'az', ru: 'ru', en: 'en' }
 
 function initialLocale(): Locale {
@@ -11,10 +13,7 @@ function initialLocale(): Locale {
   } catch {
     /* storage can be unavailable (private mode, sandboxed previews) */
   }
-  const nav = (typeof navigator !== 'undefined' ? navigator.language : 'en').toLowerCase()
-  if (nav.startsWith('az')) return 'az'
-  if (nav.startsWith('ru')) return 'ru'
-  return 'en'
+  return DEFAULT_LOCALE
 }
 
 const locale = ref<Locale>(initialLocale())

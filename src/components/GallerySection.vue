@@ -56,18 +56,20 @@ const tiles = [
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 28px;
-  margin-bottom: 48px;
+  gap: var(--s-6);
+  margin-bottom: var(--block);
 }
 
 .gallery__intro {
   display: grid;
-  gap: 18px;
+  justify-items: start;
+  gap: var(--stack);
 }
 
 .gallery__title {
-  font-size: var(--step-3);
-  font-weight: 400;
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: var(--lh-display);
   font-style: italic;
   overflow-wrap: anywhere;
 }
@@ -76,7 +78,7 @@ const tiles = [
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: clamp(160px, 24vw, 330px);
-  gap: 12px;
+  gap: var(--s-3);
 }
 
 .tile {
@@ -135,7 +137,7 @@ const tiles = [
   .gallery__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 44vw;
-    gap: 8px;
+    gap: var(--s-2);
   }
 }
 </style>

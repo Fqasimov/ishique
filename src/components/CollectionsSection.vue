@@ -12,9 +12,9 @@ const { m } = useI18n()
   <section id="collections" class="section collections">
     <div class="shell">
       <header class="collections__head">
-        <div class="collections__title" v-reveal>
+        <div class="collections__title stack" v-reveal>
           <p class="eyebrow">{{ m.collections.eyebrow }}</p>
-          <h2>{{ m.collections.title }}</h2>
+          <h2 class="title-xl">{{ m.collections.title }}</h2>
         </div>
         <p class="lead" v-reveal="120">{{ m.collections.lead }}</p>
       </header>
@@ -38,24 +38,18 @@ const { m } = useI18n()
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: end;
-  gap: 32px 64px;
-  margin-bottom: clamp(44px, 6vw, 80px);
-}
-
-.collections__title {
-  display: grid;
-  gap: 20px;
+  gap: var(--s-5) var(--col-gap);
+  margin-bottom: var(--block);
 }
 
 .collections__title h2 {
-  font-size: var(--step-3);
   max-width: 20ch;
 }
 
 .collections__grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 48px 24px;
+  gap: var(--s-7) var(--s-5);
 }
 
 /* A gentle stagger so the row reads as a shelf, not a spreadsheet */
@@ -95,7 +89,7 @@ const { m } = useI18n()
 @media (max-width: 640px) {
   .collections__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 14px;
+    gap: var(--s-7) var(--s-4);
   }
   .collections__item,
   .collections__item--3,
@@ -117,13 +111,13 @@ const { m } = useI18n()
 
 @media (max-width: 520px) {
   .collections__grid :deep(.card__name) {
-    font-size: 1.35rem;
+    font-size: var(--fs-lg);
   }
   .collections__grid :deep(.card__badge) {
     top: 8px;
     left: 8px;
     padding: 5px 8px;
-    font-size: 0.5625rem;
+    font-size: var(--fs-2xs);
   }
 }
 </style>

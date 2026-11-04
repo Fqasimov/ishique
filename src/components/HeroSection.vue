@@ -54,7 +54,7 @@ onBeforeUnmount(() => {
     <div ref="glow" class="hero__glow" aria-hidden="true" />
 
     <div class="hero__grid shell">
-      <div class="hero__copy">
+      <div class="hero__copy stack">
         <p class="eyebrow hero__in" style="--d: 0">{{ m.hero.eyebrow }}</p>
 
         <h1 class="hero__title">
@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
 
         <p class="lead hero__lead hero__in" style="--d: 3">{{ m.hero.lead }}</p>
 
-        <div class="hero__ctas hero__in" style="--d: 4">
+        <div class="hero__ctas stack__actions hero__in" style="--d: 4">
           <a href="#personalise" class="btn">
             {{ m.hero.ctaPrimary }}
             <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: calc(120px + env(safe-area-inset-top, 0px)) clamp(64px, 8vw, 112px);
+  padding-block: calc(128px + env(safe-area-inset-top, 0px)) var(--section);
   isolation: isolate;
 }
 
@@ -151,18 +151,13 @@ onBeforeUnmount(() => {
 }
 
 .hero__copy {
-  display: grid;
-  justify-items: start;
-  gap: 28px;
-  min-width: 0;
 }
 
 .hero__title {
   display: grid;
-  font-size: var(--step-4);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-3xl);
+  font-weight: 300;
+  line-height: var(--lh-display);
 }
 
 .hero__line {
@@ -189,25 +184,24 @@ onBeforeUnmount(() => {
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 4px;
+  gap: var(--s-3);
 }
 
 .hero__tags {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin: 18px 0 0;
+  gap: var(--s-3);
+  margin: var(--s-2) 0 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   color: var(--ink-soft);
 }
 
 .hero__tags svg {
-  font-size: 0.55rem;
+  font-size: var(--fs-2xs);
   color: var(--gold);
 }
 
@@ -258,10 +252,10 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 14px;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--ink-soft);
 }

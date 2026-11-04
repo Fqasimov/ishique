@@ -20,17 +20,53 @@
   --label-ink: #1d1813;
   --shadow: 42 28 16;      /* rgb triplet for shadows */
 
-  --font-display: 'Cormorant Garamond', 'Cormorant', 'Garamond', 'Times New Roman', serif;
-  --font-sans: 'Jost', 'Futura', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  /* Logo wordmark keeps its own face; everything else uses the site pair */
+  --font-logo: 'Cormorant Garamond', 'Cormorant', 'Garamond', 'Times New Roman', serif;
+  --font-display: 'Noto Serif Display', 'Didot', 'Bodoni 72', 'Times New Roman', serif;
+  --font-sans: 'Manrope', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --font-symbol: 'Noto Sans Symbols', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
 
-  /* Type scale (1.25, display steps larger) */
-  --step--1: 0.8125rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --step-3: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
-  --step-4: clamp(2.9rem, 1.8rem + 5vw, 5.8rem);
+  /* Type scale: one size per role */
+  --fs-2xs: 0.625rem;  /* tiny badges on phones */
+  --fs-xs: 0.75rem;    /* eyebrows, labels, buttons, captions */
+  --fs-sm: 0.875rem;   /* meta lines, hints, notes */
+  --fs-base: 1rem;     /* body */
+  --fs-md: 1.125rem;   /* leads */
+  --fs-lg: 1.5rem;     /* card and item titles */
+  --fs-xl: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);   /* sub-headings */
+  --fs-2xl: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);  /* section titles */
+  --fs-3xl: clamp(2.75rem, 1.7rem + 4.4vw, 5.25rem); /* hero and statement titles */
+
+  --lh-display: 1.06;
+  --lh-heading: 1.15;
+  --lh-body: 1.65;
+
+  --track-label: 0.16em; /* every uppercase label */
+  --track-display: -0.015em;
+
+  /* Spacing scale (4 / 8 based) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --stack: var(--s-5);                   /* eyebrow → title → lead */
+  --stack-gap: var(--s-6);               /* lead → actions */
+  --block: clamp(48px, 6vw, 80px);       /* section header → section content */
+  --section: clamp(88px, 10vw, 136px);   /* section padding */
+  --col-gap: clamp(40px, 6vw, 96px);     /* two-column layouts */
+
+  /* legacy names, mapped onto the scale */
+  --step--1: var(--fs-xs);
+  --step-0: var(--fs-base);
+  --step-1: var(--fs-lg);
+  --step-2: var(--fs-xl);
+  --step-3: var(--fs-2xl);
+  --step-4: var(--fs-3xl);
 
   /* Motion: strong ease-out for entrances, ease-in-out for things already on screen */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

@@ -6,11 +6,13 @@ withDefaults(
   defineProps<{
     flame?: 'off' | 'ignite' | 'lit' | 'still'
     tagline?: boolean
-    /** Plays the letter → divider → tagline entrance */
+    /** Holds the letter → divider → tagline entrance in its hidden first state */
     intro?: boolean
+    /** Starts the entrance */
+    playing?: boolean
     glow?: boolean
   }>(),
-  { flame: 'lit', tagline: false, intro: false, glow: true },
+  { flame: 'lit', tagline: false, intro: false, playing: false, glow: true },
 )
 
 const letters = ['S', 'H', 'I', 'Q', 'U', 'E']
@@ -18,7 +20,7 @@ const tag = 'A WORLD OF SENSES'.split('')
 </script>
 
 <template>
-  <span class="wm" :class="{ 'wm--intro': intro, 'wm--tag': tagline }" role="img" aria-label="Ishique, a world of senses">
+  <span class="wm" :class="{ 'wm--intro': intro, 'is-playing': playing, 'wm--tag': tagline }" role="img" aria-label="Ishique, a world of senses">
     <span class="wm__word" aria-hidden="true">
       <span class="wm__l wm__i" style="--i: 0">
         <BrandFlame class="wm__flame" :state="flame" :glow="glow" />I
@@ -48,7 +50,7 @@ const tag = 'A WORLD OF SENSES'.split('')
 
 .wm__word {
   display: inline-flex;
-  font-family: var(--font-display);
+  font-family: var(--font-logo);
   font-weight: 500;
   letter-spacing: 0.075em;
   margin-right: -0.075em; /* cancel the trailing tracking so it centres optically */
@@ -105,16 +107,15 @@ const tag = 'A WORLD OF SENSES'.split('')
   white-space: nowrap;
 }
 
-/* ---------- Intro choreography ---------- */
-.wm--intro .wm__l {
+/* ---------- Intro choreography ----------
+   .wm--intro holds the hidden first state; .is-playing starts it. */
+.wm--intro .wm__l,
+.wm--intro .wm__star,
+.wm--intro .wm__t {
   opacity: 0;
-  animation: letter-in 1100ms var(--ease-out) forwards;
-  animation-delay: calc(140ms + var(--i) * 85ms);
 }
-
 .wm--intro .wm__line {
   transform: scaleX(0);
-  animation: line-in 1000ms var(--ease-in-out) 980ms forwards;
 }
 .wm--intro .wm__line--l {
   transform-origin: 100% 50%;
@@ -123,13 +124,17 @@ const tag = 'A WORLD OF SENSES'.split('')
   transform-origin: 0% 50%;
 }
 
-.wm--intro .wm__star {
-  opacity: 0;
+.wm--intro.is-playing .wm__l {
+  animation: letter-in 1100ms var(--ease-out) forwards;
+  animation-delay: calc(140ms + var(--i) * 85ms);
+}
+.wm--intro.is-playing .wm__line {
+  animation: line-in 1000ms var(--ease-in-out) 980ms forwards;
+}
+.wm--intro.is-playing .wm__star {
   animation: star-in 900ms var(--ease-out) 900ms forwards;
 }
-
-.wm--intro .wm__t {
-  opacity: 0;
+.wm--intro.is-playing .wm__t {
   animation: tag-in 800ms var(--ease-out) forwards;
   animation-delay: calc(1380ms + var(--i) * 30ms);
 }
@@ -175,16 +180,28 @@ const tag = 'A WORLD OF SENSES'.split('')
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wm--intro .wm__l,
-  .wm--intro .wm__star,
-  .wm--intro .wm__t {
+@keyframes fade-in {
+  to {
     opacity: 1;
-    animation: none;
   }
+}
+
+/* Reduced motion: keep the sequence, drop the movement */
+@media (prefers-reduced-motion: reduce) {
   .wm--intro .wm__line {
     transform: none;
-    animation: none;
+    opacity: 0;
+  }
+  .wm--intro.is-playing .wm__l {
+    animation: fade-in 700ms ease forwards;
+    animation-delay: calc(100ms + var(--i) * 70ms);
+  }
+  .wm--intro.is-playing .wm__line,
+  .wm--intro.is-playing .wm__star {
+    animation: fade-in 700ms ease 700ms forwards;
+  }
+  .wm--intro.is-playing .wm__t {
+    animation: fade-in 700ms ease 1000ms forwards;
   }
 }
 </style>

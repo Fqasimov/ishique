@@ -15,26 +15,12 @@ import SiteFooter from './components/SiteFooter.vue'
 import ToastNote from './components/ToastNote.vue'
 import type { ProductId } from './data/products'
 
-const INTRO_KEY = 'ishique:intro-seen'
-
-function introSeen() {
-  try {
-    return sessionStorage.getItem(INTRO_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-const showIntro = ref(!introSeen())
-const ready = ref(!showIntro.value)
+// The opening plays on every visit; it waits until the page is actually on screen
+const showIntro = ref(true)
+const ready = ref(false)
 
 function onReveal() {
   ready.value = true
-  try {
-    sessionStorage.setItem(INTRO_KEY, '1')
-  } catch {
-    /* ignore */
-  }
 }
 
 async function replayIntro() {

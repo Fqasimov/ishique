@@ -228,12 +228,27 @@ const uid = `fl${Math.random().toString(36).slice(2, 8)}`
 
 @media (prefers-reduced-motion: reduce) {
   .flame--ignite .flame__body {
-    opacity: 1;
+    animation: flame-fade 700ms ease forwards;
+  }
+  .flame--ignite .flame__spark,
+  .flame--lit .flame__body,
+  .flame--lit .flame__sway,
+  .flame--ignite .flame__sway {
     animation: none;
   }
-  .flame--ignite.flame--glow .flame__glow {
+  .flame--ignite.flame--glow .flame__glow,
+  .flame--lit.flame--glow .flame__glow {
     opacity: 0.5;
     animation: none;
+  }
+}
+
+@keyframes flame-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 </style>

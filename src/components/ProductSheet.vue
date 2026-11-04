@@ -145,7 +145,7 @@ async function order() {
     calc(36px + env(safe-area-inset-bottom, 0px)) 28px;
   display: grid;
   align-content: start;
-  gap: 28px;
+  gap: var(--s-6);
   box-shadow: -30px 0 80px -40px rgb(var(--shadow) / 0.5);
 }
 
@@ -174,7 +174,7 @@ async function order() {
 
 .sheet__gallery {
   display: grid;
-  gap: 10px;
+  gap: var(--s-3);
 }
 
 .sheet__stage {
@@ -195,7 +195,7 @@ async function order() {
 
 .sheet__thumbs {
   display: flex;
-  gap: 10px;
+  gap: var(--s-3);
 }
 
 .sheet__thumb {
@@ -221,23 +221,25 @@ async function order() {
 
 .sheet__body {
   display: grid;
-  gap: 16px;
+  gap: var(--s-4);
   justify-items: start;
 }
 
 .sheet__title {
-  font-size: var(--step-3);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: var(--lh-display);
 }
 
 .sheet__desc {
-  font-size: 1.0625rem;
+  font-size: var(--fs-md);
   color: var(--ink-soft);
   max-width: 34rem;
 }
 
 .sheet__details {
   display: grid;
-  gap: 10px;
+  gap: var(--s-3);
   margin: 4px 0 8px;
   padding: 0;
   list-style: none;
@@ -246,7 +248,7 @@ async function order() {
 .sheet__details li {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: var(--s-3);
 }
 
 .sheet__bullet {
@@ -256,7 +258,7 @@ async function order() {
 }
 
 .sheet__note {
-  font-size: 0.8125rem;
+  font-size: var(--fs-xs);
   color: var(--ink-soft);
 }
 

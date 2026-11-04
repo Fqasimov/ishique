@@ -145,14 +145,14 @@ function order() {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(48px, 7vw, 112px);
+  gap: var(--col-gap);
 }
 
 .perso__stage {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 28px;
+  gap: var(--s-5);
   padding-top: 40px;
 }
 
@@ -171,8 +171,8 @@ function order() {
 
 .perso__caption {
   position: relative;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -181,35 +181,37 @@ function order() {
 
 .perso__panel {
   display: grid;
-  gap: 44px;
+  gap: var(--block);
   min-width: 0;
 }
 
 .perso__intro {
   display: grid;
-  gap: 20px;
+  justify-items: start;
+  gap: var(--stack);
 }
 
 .perso__title {
-  font-size: var(--step-3);
-  font-weight: 400;
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: var(--lh-display);
 }
 
 .perso__lead {
   color: var(--ink-soft);
-  font-size: 1.0625rem;
-  line-height: 1.7;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
   max-width: 32rem;
 }
 
 .perso__form {
   display: grid;
-  gap: 30px;
+  gap: var(--s-6);
 }
 
 .field {
   display: grid;
-  gap: 12px;
+  gap: var(--s-3);
   margin: 0;
   padding: 0;
   border: 0;
@@ -220,25 +222,25 @@ function order() {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
+  gap: var(--s-3);
   flex-wrap: wrap;
 }
 
 .field__label {
   padding: 0;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 fieldset.field > .field__label {
-  margin-bottom: 12px;
+  margin-bottom: var(--s-3);
 }
 
 .field__hint {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--ink-soft);
   opacity: 0.8;
   font-variant-numeric: tabular-nums;
@@ -253,7 +255,7 @@ fieldset.field > .field__label {
   border-radius: 0;
   background: transparent;
   font-family: var(--font-display);
-  font-size: 2.2rem;
+  font-size: var(--fs-xl);
   line-height: 1.1;
   color: var(--ink);
   transition: border-color 200ms ease;
@@ -267,13 +269,13 @@ fieldset.field > .field__label {
 .signs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--s-2);
 }
 
 .sign {
   display: grid;
   justify-items: center;
-  gap: 4px;
+  gap: var(--s-1);
   padding: 12px 4px 10px;
   border-radius: 10px;
   box-shadow: inset 0 0 0 1px var(--parchment);
@@ -304,12 +306,12 @@ fieldset.field > .field__label {
 
 .sign__glyph {
   font-family: var(--font-symbol);
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
   line-height: 1;
 }
 
 .sign__name {
-  font-size: 0.6875rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.04em;
   max-width: 100%;
   overflow: hidden;
@@ -320,14 +322,14 @@ fieldset.field > .field__label {
 .seg {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--s-2);
 }
 
 .seg__opt {
   min-height: 40px;
   padding: 0 16px;
   border-radius: 999px;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   box-shadow: inset 0 0 0 1px var(--parchment);
   transition:
@@ -346,7 +348,7 @@ fieldset.field > .field__label {
 
 .perso__cta {
   justify-self: start;
-  margin-top: 6px;
+  margin-top: var(--s-2);
   white-space: normal;
   text-align: center;
 }
@@ -388,7 +390,7 @@ fieldset.field > .field__label {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .field__input {
-    font-size: 1.9rem;
+    font-size: var(--fs-xl);
   }
   .perso__cta {
     justify-self: stretch;

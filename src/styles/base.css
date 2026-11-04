@@ -16,9 +16,9 @@ body {
   background: var(--wax);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: var(--step-0);
+  font-size: var(--fs-base);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -72,11 +72,12 @@ a {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-display);
   margin: 0;
   text-wrap: balance;
 }
@@ -99,17 +100,39 @@ em {
 }
 
 .section {
-  padding-block: clamp(80px, 11vw, 148px);
+  padding-block: var(--section);
+}
+
+/* Section headings: one rhythm everywhere. eyebrow → title → lead are --stack apart */
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: var(--stack);
+  min-width: 0;
+}
+.stack > .stack__actions {
+  margin-top: calc(var(--stack-gap) - var(--stack));
+}
+
+.title-xl {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-display);
+  font-weight: 300;
+}
+.title-2xl {
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-display);
+  font-weight: 300;
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--s-3);
   font-family: var(--font-sans);
-  font-size: var(--step--1);
-  font-weight: 500;
-  letter-spacing: 0.24em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--gold-text);
 }
@@ -123,8 +146,8 @@ em {
 }
 
 .lead {
-  font-size: 1.0625rem;
-  line-height: 1.7;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
   color: var(--ink-soft);
   max-width: 34rem;
 }
@@ -149,16 +172,16 @@ em {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--s-3);
   min-height: 52px;
-  padding: 0 28px;
+  padding: 0 var(--s-6);
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -234,9 +257,10 @@ em {
     filter: none;
     transition: opacity 400ms ease;
   }
-  *,
-  *::before,
-  *::after {
+  /* The intro keeps its own gentle, movement-free fade */
+  :not(.intro, .intro *),
+  :not(.intro, .intro *)::before,
+  :not(.intro, .intro *)::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
   }

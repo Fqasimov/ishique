@@ -49,7 +49,7 @@ const { m } = useI18n()
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(48px, 7vw, 112px);
+  gap: var(--col-gap);
 }
 
 .gifting__art {
@@ -87,18 +87,20 @@ const { m } = useI18n()
 
 .gifting__copy {
   display: grid;
-  gap: 40px;
+  gap: var(--block);
   min-width: 0;
 }
 
 .gifting__intro {
   display: grid;
-  gap: 20px;
+  justify-items: start;
+  gap: var(--stack);
 }
 
 .gifting__title {
-  font-size: var(--step-3);
-  font-weight: 400;
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  line-height: var(--lh-display);
 }
 
 .gifting__points {
@@ -112,24 +114,24 @@ const { m } = useI18n()
 .gifting__point {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
-  gap: 18px;
-  padding-block: 20px;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
   border-bottom: 1px solid var(--parchment);
 }
 
 .gifting__star {
   font-size: 11px;
-  margin-top: 9px;
+  margin-top: 10px;
   color: var(--gold);
 }
 
 .gifting__point-title {
-  font-size: 1.45rem;
-  font-weight: 500;
+  font-size: var(--fs-lg);
+  font-weight: 400;
 }
 
 .gifting__point-text {
-  margin-top: 2px;
+  margin-top: var(--s-1);
   color: var(--ink-soft);
 }
 

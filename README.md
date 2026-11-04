@@ -7,14 +7,15 @@ It's built with Vue 3, TypeScript and Vite, and uses no UI framework or animatio
 
 | Section | Notes |
 | --- | --- |
-| **Opening sequence** | The ISHIQUE letters rise in, the divider draws out from the star, *A WORLD OF SENSES* fades up, then a spark lights the flame over the **I**. It plays once per browser session. Tap, Esc or Skip ends it early, and "Replay intro" in the footer plays it again. |
+| **Opening sequence** | The ISHIQUE letters rise in, the divider draws out from the star, *A WORLD OF SENSES* fades up, then a spark lights the flame over the **I**. It plays on every visit, but only starts once the page is really on screen (the tab is visible, the page is in view, and the logo font has loaded), so apps that preload the page don't use it up. With Reduce Motion it plays as a gentle fade. Tap, Esc or Skip ends it early; "Replay intro" in the footer plays it again. |
 | Hero | Headline, two photos with parallax, and a warm glow that follows the cursor on desktop. |
 | Collections | Five product cards (zodiac jar, Limon, Rose, Emmental, Fındıq) that switch to a second photo on hover, plus a detail drawer (a bottom sheet on phones). |
 | **Unboxing** | A scroll-driven 3D gift box. The lid swings open, tissue lifts, and three lemon candles rise out and float. The lemons are cut out of the atelier's own basket photo and relit. |
 | **Personalised candle** | Live builder for the zodiac affirmation jar. You enter a name and pick a sign and a label language. "Order" copies a ready-made message and opens Instagram Direct. |
 | Gifting, Atelier, Instagram, Footer | Packaging, the story of the name (*işıq* = light), how a candle is made, candle care, and a photo grid. |
 
-- **Languages:** Azerbaijani, Russian and English. The site picks one from the browser language and remembers what the visitor chooses.
+- **Languages:** Azerbaijani (the default), Russian and English. The site remembers what the visitor chooses.
+- **Type:** Noto Serif Display for headings and Manrope for text, both with full Azerbaijani and Cyrillic support. The ISHIQUE wordmark keeps the logo's own face. All sizes and spacing come from one scale in `src/styles/tokens.css`.
 - **Palette:** cream in every system theme, with one deep amber band for the personalised-candle builder.
 - **Motion:** custom ease-out curves, interruptible CSS transitions, and hover effects only on devices that can hover. Everything respects `prefers-reduced-motion`.
 

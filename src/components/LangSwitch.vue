@@ -66,9 +66,9 @@ const clip = computed(
   display: grid;
   place-items: center;
   height: 32px;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
   color: var(--ink-soft);
   transition: color 200ms ease;
 }
